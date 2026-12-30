@@ -17,20 +17,6 @@ public class CodingTaskService extends BaseService<UUID, CodingTask> {
         this.historyRepository = historyRepository;
     }
 
-//    @Override
-//    public void save(List<CodingTask> data) {
-//        repository.saveAll(data);
-//    }
-//
-//    public CodingTask save(CodingTask codingTask) {
-//        return repository.save(codingTask);
-//    }
-//
-//    @Override
-//    public void delete(CodingTask item) {
-//        repository.delete(item);
-//    }
-
     @PostFilter("(T(com.bervan.common.service.AuthService).hasAccess(filterObject.owners))")
     public List<HistoryCodingTask> loadHistory() {
         return historyRepository.findAll();

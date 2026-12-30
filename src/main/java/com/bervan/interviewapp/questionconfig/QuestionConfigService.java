@@ -28,10 +28,6 @@ public class QuestionConfigService extends BaseService<UUID, QuestionConfig> {
         repository.saveAll(data);
     }
 
-    public QuestionConfig save(QuestionConfig questionConfig) {
-        return repository.save(questionConfig);
-    }
-
     @PostFilter("(T(com.bervan.common.service.AuthService).hasAccess(filterObject.owners))")
     public List<HistoryQuestionConfig> loadHistory() {
         return historyRepository.findAll();

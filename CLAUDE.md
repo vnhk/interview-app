@@ -78,3 +78,5 @@ Technical interview management platform. Create/manage questions and coding task
 5. Tags are comma-separated strings with case-insensitive matching
 6. Excel import/export via `ExcelIEEntity<UUID>`
 7. Multi-tenancy via `BervanOwnedBaseEntity`
+
+Question configurations, coding tasks and questions share the standard owned detail, deletion, import and export routes. Their list defaults and question-specific queries remain local. Session writes still maintain their own child records.
